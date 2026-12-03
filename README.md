@@ -17,7 +17,7 @@ FFmpeg extracts audio in an isolated process. whisper.cpp with Whisper Small Mul
 
 ## Hosted pilot
 
-The public route was verified with a resumable 8 MiB synthetic upload, real transcription and TXT/SRT/VTT downloads. We checked deletion, browser-profile isolation, and the 4 GiB admission boundary. A 1 GiB, two-hour synthetic file completed end to end on a separate preview host, not the public host. Sustained capacity, full near-limit transfers, and physical iOS and Android coverage are still being measured.
+The public route was verified with a resumable 8 MiB synthetic upload, real transcription and TXT/SRT/VTT downloads. We checked deletion, browser-profile isolation, and the 4 GiB admission boundary. The live upload and download flow also passed in a 390 px desktop Edge viewport; that is not a physical-phone test. A 1 GiB, two-hour synthetic file completed end to end on a separate preview host, not the public host. Sustained capacity, full near-limit transfers, and physical iOS and Android coverage are still being measured.
 
 ## Develop locally
 
