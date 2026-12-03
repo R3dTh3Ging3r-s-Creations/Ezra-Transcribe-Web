@@ -26,6 +26,10 @@ Trust the temporary loopback certificate in a disposable browser profile, then o
 
 The app initializes intake closed. Under the app service identity, run `python3 -B ops/public/control_intake.py --data /absolute/dedicated/root status`. Use the same command with `freeze` to pause intake and `reopen` only after verification and operator approval. A freeze bounds existing transfers; it does not grant new leases. Leave result access and background cleanup intact during a normal pause. For a privacy incident, isolate the public route at ingress and serve a static maintenance response without forwarding to another app.
 
+## Hosted pilot and qualification
+
+The official hosted service is open as a monitored pilot. Verified checks include a synthetic 8 MiB resume through HTTPS, actual inference and TXT/SRT/VTT, browser-profile isolation, terminal source purge, deletion and rejection above the 4 GiB admission cutoff. The full-size transfer, sustained shared-hardware load and physical mobile checks remain open. Do not read pilot availability as a published performance or concurrency guarantee, or use it to waive the deployment checks for other installations.
+
 ## Default policy
 
 4 GiB per file, up to three hours, in 4 MiB chunks. Incomplete-upload reservations share an 8 GiB budget. Filesystem free-space limits, a fixed-size queue, per-workspace reservations and bounded worker deadlines still apply. Operator overrides use the `EZRA_PUBLIC_<FIELD>` variables from `PublicPolicy`; verify the resulting browser policy before changing capacity.

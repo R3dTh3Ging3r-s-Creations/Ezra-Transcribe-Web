@@ -2,9 +2,9 @@
 
 # Ezra Transcribe
 
-Turn audio and video into text. Upload one file, review the transcript or captions, and download the result as TXT, SRT, or VTT. No account is needed. This repository contains the standalone web app. The project page is the source for hosted availability; publication of this code does not itself open the hosted service.
+Turn audio and video into text. Upload one file, review the transcript or captions, and download the result as TXT, SRT, or VTT. No account is needed. This repository contains the standalone web app. The hosted web app is live as a monitored pilot.
 
-[Project page and hosted availability](https://r3dth3ging3rlabs.com/projects/ezra-transcribe/) · [How the web app handles files](docs/PRIVACY.md) · [Deploy and operate it](docs/DEPLOYMENT.md) · [Roadmap](ROADMAP.md)
+[Try Ezra Transcribe](https://transcribe.r3dth3ging3rlabs.com/) · [Project page](https://r3dth3ging3rlabs.com/projects/ezra-transcribe/) · [How the web app handles files](docs/PRIVACY.md) · [Deploy and operate it](docs/DEPLOYMENT.md) · [Roadmap](ROADMAP.md)
 
 ## What it does
 
@@ -14,6 +14,10 @@ Turn audio and video into text. Upload one file, review the transcript or captio
 - Keeps each browser profile's server-backed job history separate. No account sync, public share links, or live recording features are included.
 
 FFmpeg extracts audio in an isolated process. whisper.cpp with Whisper Small Multilingual performs transcription on the host. The app does not require a third-party transcription API. Transcripts are machine-generated: always review important names, figures, and captions.
+
+## Hosted pilot
+
+The public route was verified with a resumable 8 MiB synthetic upload, real transcription and TXT/SRT/VTT downloads. We checked deletion, browser-profile isolation, and the 4 GiB admission boundary. A 1 GiB, two-hour synthetic file completed end to end on a separate preview host, not the public host. Sustained capacity, full near-limit transfers, and physical iOS and Android coverage are still being measured.
 
 ## Develop locally
 
