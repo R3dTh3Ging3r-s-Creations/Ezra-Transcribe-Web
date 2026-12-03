@@ -1,0 +1,47 @@
+# Candidate only. Validate sandbox, peer permissions and GPU access on private stage.
+[Unit]
+Description=Ezra Transcribe isolated public candidate
+After=local-fs.target
+ConditionPathExists=/etc/ezra-transcribe-public/public.env
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=ezra-transcribe-public
+Group=ezra-transcribe-public
+WorkingDirectory=/opt/ezra-transcribe-public/current
+EnvironmentFile=/etc/ezra-transcribe-public/public.env
+UMask=0077
+RuntimeDirectory=ezra-transcribe-public
+RuntimeDirectoryMode=0750
+StateDirectory=ezra-transcribe-public
+StateDirectoryMode=0700
+ExecStartPre=/usr/bin/python3 -B /opt/ezra-transcribe-public/current/public_launch.py --check
+ExecStart=/usr/bin/python3 -B /opt/ezra-transcribe-public/current/public_launch.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/ezra-transcribe-public /run/ezra-transcribe-public
+LimitCORE=0
+TasksMax=128
+MemoryMax=3G
+CPUQuota=200%
+# Set DevicePolicy and only validated GPU device nodes in the private-stage
+# drop-in. Do not treat this template as a complete GPU device allowlist.
+# Grant selected ingress peer access to the socket only; never to StateDirectory.
+
+[Install]
+WantedBy=multi-user.target

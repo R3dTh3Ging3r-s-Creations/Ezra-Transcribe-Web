@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn audio and video into text. Review and download temporary transcripts directly in your browser.">
+  <title>Ezra Transcribe</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/public.css">
+  <script type="module" src="/public.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">E</span> Ezra Transcribe</a></div></header>
+<main class="wrap" id="main">
+  <p class="banner" id="global-status" role="status" hidden></p>
+  <noscript>JavaScript is needed to submit and review a transcription.</noscript>
+  <section id="home" aria-labelledby="title">
+    <div class="hero"><span class="eyebrow">EZRA LABS / AUDIO TO TEXT</span><h1 id="title" tabindex="-1">Turn audio and video into text.</h1><p>Upload one file, review the transcript, and take the text with you.</p></div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="upload-title">
+        <span class="eyebrow">01 / UPLOAD</span><h2 id="upload-title">Upload audio or video</h2>
+        <p id="limits" class="muted">Checking supported formats and upload limits.</p>
+        <form id="upload-form">
+          <label class="zone" id="dropzone" for="choose"><span class="zone-glyph" aria-hidden="true">↑</span><strong>Choose a file</strong><span class="muted">Or drop it here</span><input id="choose" type="file" aria-describedby="limits retention-summary" disabled></label>
+          <div class="selected" id="selected" hidden><div><strong id="filename"></strong><p class="muted" id="filesize"></p></div><button type="button" class="quiet" id="remove-file">Remove</button></div>
+          <details id="options"><summary>Language and caption options</summary><label for="language">Spoken language</label><select id="language"><option value="auto">Detect automatically</option></select><label class="check" id="caption-option" hidden><input id="caption-mode" type="checkbox"> Create a closed-caption draft</label></details>
+          <div class="policy"><p id="retention-summary">Files are temporary. Download anything you want to keep.</p><details><summary>Privacy and retention</summary><p id="policy-detail">Checking this instance’s retention policy.</p><p>Other browser profiles and private windows start empty. Clearing this site’s cookie removes access to earlier jobs; it does not delete them immediately.</p></details></div>
+          <p id="upload-status" class="message" role="status" hidden></p>
+          <progress id="transfer" aria-label="Upload progress" hidden></progress>
+          <button class="primary" id="upload" type="submit" disabled>Upload and transcribe</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="history-title">
+        <span class="eyebrow">02 / HISTORY</span><h2 id="history-title" tabindex="-1">On this browser</h2>
+        <p class="muted">Only this browser profile can open these jobs. Anyone using the same profile can see them while they’re available.</p>
+        <div id="resume-card" class="resume" hidden><p>Your browser has an unfinished upload.</p><label for="resume-picker" class="button">Choose the same file to resume<input id="resume-picker" type="file"></label> <button type="button" class="quiet" id="discard">Discard</button></div>
+        <div id="history-list" aria-busy="true"><p class="muted">Checking for jobs.</p></div>
+      </section>
+    </div>
+  </section>
+  <section id="result-view" aria-labelledby="result-title" hidden>
+    <button id="back" type="button" class="quiet">← On this browser</button>
+    <div class="hero result-hero"><span class="eyebrow" id="result-kicker">RESULT</span><h1 id="result-title" tabindex="-1">Result</h1><p id="result-expiry"></p></div>
+    <p id="result-status" class="message" role="status"></p>
+    <div class="panel" id="transcript-panel" hidden>
+      <div class="toolbar"><button type="button" class="primary" data-download="txt">Download TXT</button><button type="button" data-download="srt">Download SRT</button><button type="button" data-download="vtt">Download VTT</button><button id="copy" type="button" class="quiet">Copy text</button></div>
+      <label for="search">Find in transcript</label><input id="search" type="search" placeholder="Find text">
+      <label class="check"><input id="timestamps" type="checkbox" checked> Show timestamps</label>
+      <div id="segments"></div>
+      <label id="copy-fallback" hidden>Copy the text manually<textarea readonly rows="7" id="copy-text"></textarea></label>
+    </div>
+    <div class="panel" id="caption-panel" hidden>
+      <div class="toolbar"><button type="button" id="save-cues">Save draft</button><button type="button" id="review-cues" class="primary">Mark reviewed</button><button type="button" id="reload-cues" hidden>Reload server draft</button></div>
+      <div class="toolbar" id="caption-downloads" hidden><button type="button" data-download="srt">Download SRT</button><button type="button" data-download="vtt">Download VTT</button></div>
+      <label for="media-picker">Listen with your original file</label><input id="media-picker" type="file" accept="audio/*,video/*"><p class="muted">Playback stays on this device. Your file is not uploaded again.</p>
+      <video id="local-media" controls hidden></video>
+      <div class="toolbar" id="cue-pager"><button id="previous" type="button">Previous</button><p id="cue-page"></p><button id="next" type="button">Next</button></div>
+      <div id="cues"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">Ezra Transcribe <span aria-hidden="true">/</span> Temporary files, browser-private history.</footer>
+<dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-copy"></p><div class="toolbar"><button value="no" autofocus>Keep it</button><button class="danger" value="yes" id="dialog-yes">Confirm</button></div></form></dialog>
+</body></html>
